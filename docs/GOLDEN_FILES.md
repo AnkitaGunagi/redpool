@@ -66,7 +66,7 @@ curl -s -S --max-time 180 \
   "http://127.0.0.1:10023/scrape?target=127.0.0.1:18888&model=generic&proxy_host=127.0.0.1:18080"
 ```
 
-redfish-inventory-exporter. The config holds the mock's username and password, and the process refuses to start without an allowlist.
+redfish-inventory-exporter. The config holds the mock's username and password, and `--target-allowlist 127.0.0.1` restricts scrapes to the local mock instead of the permissive default (`0.0.0.0/0,::/0`).
 
 ```bash
 echo '{"default":{"username":"admin","password":"password"},"hosts":{}}' > /tmp/redfish-inventory-exporter-golden.json

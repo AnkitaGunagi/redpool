@@ -197,6 +197,24 @@ VERSION=v1.2.3 make docker-build
 
 Images use a shared `deps` stage, so deploying both on the same host reuses the same base layers.
 
+#### AppArmor 4.1+ (`PermissionError` on startup)
+
+On hosts with AppArmor 4.1+, the default `docker-default` profile blocks `socket.socketpair()`, causing `mitmdump` to exit at startup with `PermissionError: [Errno 13] Permission denied`. Run the `redpool` container with `apparmor=unconfined`:
+
+```bash
+docker run -d --name redpool \
+  --security-opt apparmor=unconfined \
+  -p 127.0.0.1:8080:8080 \
+  ghcr.io/asama-ai-labs/redpool:1.0.0
+```
+
+Or in `docker-compose.yml` under `services.proxy`:
+
+```yaml
+    security_opt:
+      - apparmor=unconfined
+```
+
 ### Pip (sdist / wheel)
 
 Build source distributions and wheels for the workspace (root, redfish-snapshot):
