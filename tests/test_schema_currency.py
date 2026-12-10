@@ -40,7 +40,6 @@ def _device_class_enum() -> list[str]:
 
 
 def test_pci_class_codes_from_the_pci_specification() -> None:
-
     assert device_class_from_pci_class(0x10) == "EncryptionController"
     assert device_class_from_pci_class(0x12) == "ProcessingAccelerators"
     assert device_class_from_pci_class(0x40) == "Coprocessor"
