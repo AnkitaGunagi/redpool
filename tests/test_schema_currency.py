@@ -34,10 +34,12 @@ needs_bundle = pytest.mark.skipif(
 
 def _device_class_enum() -> list[str]:
     files = sorted(schema_dir().glob("PCIeFunction.v1_*.json"))
-    return json.loads(files[-1].read_text())["definitions"]["DeviceClass"]["enum"]
-
+    return json.loads(
+        files[-1].read_text(encoding="utf-8")
+    )["definitions"]["DeviceClass"]["enum"]
 
 def test_pci_class_codes_from_the_pci_specification() -> None:
+
     assert device_class_from_pci_class(0x10) == "EncryptionController"
     assert device_class_from_pci_class(0x12) == "ProcessingAccelerators"
     assert device_class_from_pci_class(0x40) == "Coprocessor"
